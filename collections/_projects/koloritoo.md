@@ -5,6 +5,11 @@ img_url: /assets/img/projects/koloritoo/
 icons: [flutter, firebase]
 skills: [Flutter, Firebase, Dart, Git]
 display: true
+app: true
+app_order: 2
+app_icon: icon.png
+play_url: https://play.google.com/store/apps/details?id=com.maoux.koloritoo
+appstore_url: https://apps.apple.com/app/koloritoo/id6760719326
 ---
 
 Your photos as coloring pages

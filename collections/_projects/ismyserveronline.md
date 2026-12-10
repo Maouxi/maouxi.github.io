@@ -5,6 +5,10 @@ img_url: /assets/img/projects/ismyserveronline/
 icons: [android, firebase]
 skills: [Android, Kotlin, Firebase, Git]
 display: true
+app: true
+app_order: 5
+app_icon: icon.png
+play_url: https://play.google.com/store/apps/details?id=com.maoux.ismyserveronline
 ---
 Know the moment your server goes down.
 

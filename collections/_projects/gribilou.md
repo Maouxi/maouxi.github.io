@@ -5,6 +5,11 @@ img_url: /assets/img/projects/gribilou/
 icons: [flutter, firebase]
 skills: [Flutter, Firebase, Dart, Git]
 display: true
+app: true
+app_order: 1
+app_icon: icon.png
+play_url: https://play.google.com/store/apps/details?id=com.maoux.gribilou
+appstore_url: https://apps.apple.com/app/id6823103192
 ---
 
 Kids' drawings, kept and shared with the family

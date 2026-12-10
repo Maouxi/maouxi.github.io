@@ -42,8 +42,18 @@
     .list-item-icons {
         display: flex;
         flex-flow: column nowrap;
+        align-items: center;
+        flex-shrink: 0;
+        width: 64px; // same column width with or without an app icon
         margin-right: 18px;
         padding-top: 3px;
+
+        .list-item-app-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 15px;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+        }
 
         svg {
             fill: $text-primary-lighter-color;

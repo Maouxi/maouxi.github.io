@@ -24,7 +24,7 @@ description: Maxence Raoux — Flutter, Android, iOS & .Net developer. Discover 
                 <span class="hp-stat"><strong>Flutter</strong> Tech Lead & Freelance</span>
             </div>
             <div class="hp-cta">
-                <a href="/projects.html" class="hp-btn hp-btn-primary">View Projects</a>
+                <a href="#apps" class="hp-btn hp-btn-primary">See my apps</a>
                 <a href="/blog.html" class="hp-btn hp-btn-secondary">Read Blog</a>
             </div>
             <div class="hp-social">
@@ -41,7 +41,59 @@ description: Maxence Raoux — Flutter, Android, iOS & .Net developer. Discover 
     </article>
 </div>
 
+<div class="hp-section hp-section-alt" id="apps">
+    <article>
+        <div class="hp-section-header reveal">
+            <h2 class="hp-section-title">My Apps</h2>
+            <a href="/projects.html" class="hp-view-all">All projects &rarr;</a>
+        </div>
+        <div class="hp-apps">
+            {% assign apps = site.projects | where: "app", true | sort: "app_order" %}
+            {% for app in apps %}
+            <div class="hp-app reveal" style="--i:{{ forloop.index0 }}">
+                <img class="hp-app-icon" src="{{ app.img_url }}{{ app.app_icon }}" alt="{{ app.title }} icon" width="72" height="72" loading="lazy">
+                <div class="hp-app-body">
+                    <p class="hp-app-title"><a href="{{ app.url }}">{{ app.title }}</a></p>
+                    <p class="hp-app-tagline">{{ app.excerpt | strip_html | strip }}</p>
+                    <div class="hp-app-stores">
+                        {% if app.play_url %}<a href="{{ app.play_url }}" target="_blank" rel="noopener" class="hp-store">{% include icon.html ic="googleplay" %}Google Play</a>{% endif %}
+                        {% if app.appstore_url %}<a href="{{ app.appstore_url }}" target="_blank" rel="noopener" class="hp-store">{% include icon.html ic="appstore" %}App Store</a>{% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+</div>
+
+{% if site.posts.size > 0 %}
 <div class="hp-section">
+    <article>
+        <div class="hp-section-header reveal">
+            <h2 class="hp-section-title">Latest Posts</h2>
+            <a href="/blog.html" class="hp-view-all">View all &rarr;</a>
+        </div>
+        <div class="hp-posts">
+            {% for post in site.posts limit:3 %}
+            <div class="hp-post-card reveal" style="--i:{{ forloop.index0 }}">
+                <span class="hp-post-date">{{ post.date | date: "%b %Y" }}</span>
+                <p class="hp-post-title"><a href="{{ post.url }}">{{ post.title }}</a></p>
+                <p class="hp-post-excerpt">{{ post.excerpt | strip_html | truncate: 130 }}</p>
+                <div class="hp-card-tags">
+                    {% for s in post.skills %}
+                    {% assign skill = site.data.skills | where: "name", s | first %}
+                    <span class="tag-small {% if skill %}{{ skill.category }}{% else %}tools{% endif %} light">{{ s
+                        }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </article>
+</div>
+{% endif %}
+
+<div class="hp-section hp-section-alt">
     <article>
         <div class="hp-section-header reveal">
             <h2 class="hp-section-title">Experience</h2>
@@ -88,63 +140,6 @@ description: Maxence Raoux — Flutter, Android, iOS & .Net developer. Discover 
         </div>
     </article>
 </div>
-
-<div class="hp-section hp-section-alt">
-    <article>
-        <div class="hp-section-header reveal">
-            <h2 class="hp-section-title">Projects</h2>
-            <a href="/projects.html" class="hp-view-all">View all &rarr;</a>
-        </div>
-        <div class="hp-grid">
-            {% assign recent_projects = site.projects | where: "display", true | sort: "date" | reverse %}
-            {% for project in recent_projects limit:3 %}
-            <div class="hp-card reveal" style="--i:{{ forloop.index0 }}">
-                <div class="hp-card-icons">
-                    {% for iconname in project.icons %}
-                    {% include icon.html ic=iconname %}
-                    {% endfor %}
-                </div>
-                <p class="hp-card-title"><a href="{{ project.url }}">{{ project.title }}</a></p>
-                <p class="hp-card-excerpt">{{ project.excerpt | strip_html | truncate: 110 }}</p>
-                <div class="hp-card-tags">
-                    {% for s in project.skills %}
-                    {% assign skill = site.data.skills | where: "name", s | first %}
-                    <span class="tag-small {% if skill %}{{ skill.category }}{% else %}tools{% endif %} light">{{ s
-                        }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </article>
-</div>
-
-{% if site.posts.size > 0 %}
-<div class="hp-section">
-    <article>
-        <div class="hp-section-header reveal">
-            <h2 class="hp-section-title">Latest Posts</h2>
-            <a href="/blog.html" class="hp-view-all">View all &rarr;</a>
-        </div>
-        <div class="hp-posts">
-            {% for post in site.posts limit:3 %}
-            <div class="hp-post-card reveal" style="--i:{{ forloop.index0 }}">
-                <span class="hp-post-date">{{ post.date | date: "%b %Y" }}</span>
-                <p class="hp-post-title"><a href="{{ post.url }}">{{ post.title }}</a></p>
-                <p class="hp-post-excerpt">{{ post.excerpt | strip_html | truncate: 130 }}</p>
-                <div class="hp-card-tags">
-                    {% for s in post.skills %}
-                    {% assign skill = site.data.skills | where: "name", s | first %}
-                    <span class="tag-small {% if skill %}{{ skill.category }}{% else %}tools{% endif %} light">{{ s
-                        }}</span>
-                    {% endfor %}
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </article>
-</div>
-{% endif %}
 
 <div class="hp-section hp-section-alt">
     <article>

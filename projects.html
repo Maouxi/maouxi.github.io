@@ -7,9 +7,13 @@ title: Projects
   {% for project in projects %}
   <div class="content list-item">
     <div class="list-item-icons">
+      {% if project.app_icon %}
+      <img class="list-item-app-icon" src="{{ project.img_url }}{{ project.app_icon }}" alt="{{ project.title }} icon" width="64" height="64" loading="lazy">
+      {% else %}
       {% for iconname in project.icons %}
       {% include icon.html ic = iconname %}
       {% endfor %}
+      {% endif %}
     </div>
     <div class="list-item-content">
       <h2> <a href="{{ project.url }}"> {{ project.title }}</a> </h2>

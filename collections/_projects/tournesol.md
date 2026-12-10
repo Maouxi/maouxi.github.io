@@ -5,6 +5,11 @@ img_url: /assets/img/projects/tournesol/
 icons: [flutter, firebase]
 skills: [Flutter, Firebase, Dart, TypeScript, Azure Devops, Git]
 display: true
+app: true
+app_order: 3
+app_icon: icon.png
+play_url: https://play.google.com/store/apps/details?id=com.maoux.tournesol
+appstore_url: https://apps.apple.com/us/app/my-tournesol/id6475875443
 ---
 
 Never forget anything at an event again

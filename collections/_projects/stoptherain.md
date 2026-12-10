@@ -5,6 +5,11 @@ img_url: /assets/img/projects/stoptherain/
 icons: [flutter, firebase]
 skills: [Flutter, Firebase, Dart, TypeScript, Git]
 display: true
+app: true
+app_order: 4
+app_icon: icon.png
+play_url: https://play.google.com/store/apps/details?id=com.maoux.stoptherain
+appstore_url: https://apps.apple.com/app/id6832487647
 ---
 An app that stops the rain. Seriously.
 
